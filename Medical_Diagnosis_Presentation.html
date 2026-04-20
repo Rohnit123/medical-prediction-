@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Medical Diagnosis - AI Presentation</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/black.min.css">
+    
+    <!-- Custom CSS for Industrial & Attractive Look -->
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); /* Industrial Dark Blue/Teal Gradient */
+        }
+        .reveal .slides section {
+            background: rgba(25, 25, 25, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00d2ff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .reveal h1 {
+            background: -webkit-linear-gradient(#00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            font-size: 2.5em;
+        }
+        .reveal p, .reveal li {
+            font-family: 'Roboto', sans-serif;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        .highlight {
+            color: #ff8a00;
+            font-weight: bold;
+        }
+        .icon {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .flex-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .flex-item {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 200px;
+            border-left: 4px solid #00d2ff;
+            transition: transform 0.3s ease;
+        }
+        .flex-item:hover {
+            transform: translateY(-10px);
+            border-left-color: #ff8a00;
+        }
+        .disease-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .disease-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #00d2ff;
+            font-size: 0.8em;
+            text-align: center;
+        }
+        .disease-card:nth-child(7) {
+            grid-column: 2; /* Center the last element */
+        }
+        .reveal ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .reveal ul li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+        .reveal ul li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #00d2ff;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- Slide 1: Title -->
+            <section data-transition="zoom">
+                <h1>Medical Diagnosis</h1>
+                <h3>AI-Powered Healthcare Web Application</h3>
+                <p>Empowering early detection through Machine Learning</p>
+                <br>
+                <p><small>An Industrial Presentation</small></p>
+            </section>
+
+            <!-- Slide 2: Problem Statement -->
+            <section data-transition="slide">
+                <h2>The Problem Statement</h2>
+                <div class="flex-container">
+                    <div class="flex-item">
+                        <span class="icon">⚕️</span>
+                        <p>Human errors in diagnosis can have critical consequences.</p>
+                    </div>
+                    <div class="flex-item">
+                        <span class="icon">⏳</span>
+                        <p>Waiting times for preliminary diagnosis delay crucial treatments.</p>
+                    </div>
+                    <div class="flex-item">
+                        <span class="icon">🌐</span>
+                        <p>Lack of integrated platforms connecting patients, AI, and doctors.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Why This Project? -->
+            <section data-transition="convex">
+                <h2>Why This Project?</h2>
+                <ul>
+                    <li class="fragment"><strong>Machine Learning Precision:</strong> Machines don't make human-like oversights. ML validates accuracy.</li>
+                    <li class="fragment"><strong>Allopathic Data Focus:</strong> Utilizing robust, verified datasets from Kaggle & UCI over less-documented fields.</li>
+                    <li class="fragment"><strong>The Bridge:</strong> A platform where users can self-screen and immediately schedule doctor appointments if needed.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 4: Architecture -->
+            <section data-transition="fade">
+                <h2>System Architecture</h2>
+                <div class="flex-container">
+                    <div class="flex-item">
+                        <h4 style="color: #00d2ff;">1. Front-End</h4>
+                        <p>HTML, CSS, Bootstrap for a responsive UI.</p>
+                    </div>
+                    <div class="flex-item">
+                        <h4 style="color: #00d2ff;">2. Back-End</h4>
+                        <p>Flask Server handling routing and requests.</p>
+                    </div>
+                    <div class="flex-item">
+                        <h4 style="color: #00d2ff;">3. AI Engine</h4>
+                        <p>Pre-trained .pkl models running predictive algorithms.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5: Key Features -->
+            <section data-transition="slide">
+                <h2>Key Features</h2>
+                <ul>
+                    <li class="fragment"><span class="highlight">Multi-Disease Prediction:</span> 7 distinct diagnostic models.</li>
+                    <li class="fragment"><span class="highlight">Real-time Analysis:</span> Instant results upon data entry.</li>
+                    <li class="fragment"><span class="highlight">Doctor Appointment:</span> Built-in scheduling functionality.</li>
+                    <li class="fragment"><span class="highlight">Direct Communication:</span> Email/chat integration with healthcare professionals.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 6: Disease Models -->
+            <section data-transition="zoom">
+                <h2>Diagnostic Capabilities</h2>
+                <p>Predictive models available for:</p>
+                <div class="disease-grid">
+                    <div class="disease-card">🩸 Diabetes</div>
+                    <div class="disease-card">🎗️ Breast Cancer</div>
+                    <div class="disease-card">❤️ Heart Disease</div>
+                    <div class="disease-card">🩺 Kidney Disease</div>
+                    <div class="disease-card">🧪 Liver Disease</div>
+                    <div class="disease-card">🦟 Malaria</div>
+                    <div class="disease-card">🫁 Pneumonia</div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Tech Stack -->
+            <section data-transition="concave">
+                <h2>Technology Stack</h2>
+                <div style="background: rgba(0,0,0,0.5); padding: 20px; border-radius: 15px;">
+                    <p><strong>Web Framework:</strong> Flask (Python 3.6.8)</p>
+                    <p><strong>Frontend:</strong> HTML5, CSS3, Bootstrap</p>
+                    <p><strong>Machine Learning:</strong> Scikit-Learn, Pandas, NumPy, Jupyter</p>
+                    <p><strong>Deployment:</strong> GitHub Pages / Heroku</p>
+                </div>
+            </section>
+
+            <!-- Slide 8: Data & Accuracy -->
+            <section data-transition="slide">
+                <h2>Data & Accuracy</h2>
+                <div class="flex-container">
+                    <div class="flex-item">
+                        <h4>Data Sources</h4>
+                        <p>High-quality open-source datasets from <strong>Kaggle</strong> and <strong>UCI Machine Learning Repository</strong>.</p>
+                    </div>
+                    <div class="flex-item">
+                        <h4>Model Training</h4>
+                        <p>Rigorous exploratory data cleaning, feature engineering, and hyperparameter tuning.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 9: The Team -->
+            <section data-transition="slide">
+                <h2>The Team</h2>
+                <ul>
+                    <li><strong>Karan Mehra</strong> - Data Modeling, Integration, Front-end</li>
+                    <li><strong>Surbhi</strong> - Exploratory Data Cleaning, Gathering</li>
+                    <li><strong>Navdeep Nijjar</strong> - Quality Assurance, Content</li>
+                </ul>
+                <br>
+                <p><small><em>Special thanks to: Dr. Amar Singh (Associate Professor, AI & ML)</em></small></p>
+            </section>
+
+            <!-- Slide 10: Conclusion -->
+            <section data-transition="zoom">
+                <h2>Conclusion & Future Scope</h2>
+                <p>AI is a <span class="highlight">Decision Support System</span>, not a replacement for doctors.</p>
+                <p>Enhancing early detection saves lives and optimizes healthcare workflows.</p>
+                <br>
+                <h3 style="color: #ff8a00;">Thank You!</h3>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            controls: true,
+            progress: true,
+            center: true,
+            transition: 'slide' // none/fade/slide/convex/concave/zoom
+        });
+    </script>
+</body>
+</html>
